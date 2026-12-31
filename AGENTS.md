@@ -8,12 +8,7 @@ For docs how to use SpacetimeDSL and SpacetimeDB together, see [`DOCUMENTATION.m
 
 Code must be self-documenting through clear naming:
 
-- **No abbreviations**: Use `InputOutput` not `Io`, `FileSystemWatcher` not `Watcher`, `DirectoryWalker` not `Walk`.
-- **Descriptive identifiers**: Names should convey meaning without requiring comments.
 - **One word per concept**: an *accessor* is only what **SpacetimeDB** calls one, such as the Rust name of a table or an index, while a column's methods are its getters, mut getters and setters, since both meanings meet in the same files.
-- **No redundant comments**: Never document "how" — the code shows that. Only document "what" and "why" when not obvious from the code itself.
-- **Remove comments that repeat the code**: A comment like `/// IO error.` above `Io(io::Error)` adds no value.
-- **Don't document the past**: A comment states what the code does, never how it came to look that way. Drop "now fixed", "this used to panic", "the plan moved this here", etc. and every reference to the task, issue or review behind a change — git holds that history, and a comment repeating it goes stale the moment the next change lands. A leftover `todo!("Task 8 fills this in")` is worse than no comment at all: it names a step no reader of the code can look up.
 
 ### Test Driven Development
 

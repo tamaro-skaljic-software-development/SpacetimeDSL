@@ -1,9 +1,8 @@
 #!/bin/bash
 
 # The comments in this script, and in the scripts it generates, say what each step does,
-# although the code says it too. Unlike such comments in the Rust code (AGENTS.md, "No
-# redundant comments"), they stay: shell syntax such as `${file#./}` does not say what it
-# does. Do not remove them.
+# although the code says it too. Unlike such comments in the Rust code, they stay: shell
+# syntax such as `${file#./}` does not say what it does. Do not remove them.
 
 # Helper functions that return shell-specific syntax
 

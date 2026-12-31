@@ -688,11 +688,11 @@ spacetimedb = { version = "=2.19.0", features = ["test-utils"] }
 
 Each of its ways in hands out a context that the DSL wraps as anywhere else:
 
-| Code under test     | `TestContext`'s function                            | The DSL wraps                                                                                |
-| ------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| A reducer's logic   | `with_reducer_tx(auth, body)`                       | with `dsl(ctx)`, the `&ReducerContext` of a transaction that commits where `body` gives `Ok` |
-| A procedure's logic | `procedure_context(auth)`                           | with `dsl(ctx)`, the `&TxContext` that the procedure's `try_with_tx` opens                   |
-| A view              | `view_context(auth)` and `anonymous_view_context()` | with `read_only_dsl(&ctx)`, the view context, which the view function takes as well          |
+| Code under test  | `TestContext`'s function          | The DSL wraps                    |
+| ------- | --------------- | ----------------------- |
+| A reducer's logic   | `with_reducer_tx(auth, body)`        | with `dsl(ctx)`, the `&ReducerContext` of a transaction that commits where `body` gives `Ok` |
+| A procedure's logic | `procedure_context(auth)`         | with `dsl(ctx)`, the `&TxContext` that the procedure's `try_with_tx` opens    |
+| A view     | `view_context(auth)` and `anonymous_view_context()` | with `read_only_dsl(&ctx)`, the view context, which the view function takes as well |
 
 **SpacetimeDSL** adds no test helpers of its own to `TestContext`.
 
@@ -912,12 +912,12 @@ A column's type has to be a path, such as `u64`, `String`, `Option<T>`, `spaceti
 
 Where **SpacetimeDSL** checks or treats a column's type specially, it accepts every spelling of that type:
 
-| Type                                           | Accepted spellings                                                            |
-| ---------------------------------------------- | ----------------------------------------------------------------------------- |
-| `String`                                       | `String`, `std::string::String`, `alloc::string::String`                      |
-| `Option<T>`                                    | `Option<T>`, `std::option::Option<T>`, `core::option::Option<T>`              |
+| Type              | Accepted spellings               |
+| -------------- | -------------------- |
+| `String`             | `String`, `std::string::String`, `alloc::string::String`       |
+| `Option<T>`          | `Option<T>`, `std::option::Option<T>`, `core::option::Option<T>`     |
 | `u8`–`u128`, `i8`–`i128`, `f32`, `f64`, `bool` | bare, `core::primitive::u64`, `std::primitive::u64` (likewise for the others) |
-| `Timestamp`, `Uuid`                            | bare, `spacetimedb::Timestamp`, `spacetimedb::Uuid`                           |
+| `Timestamp`, `Uuid`        | bare, `spacetimedb::Timestamp`, `spacetimedb::Uuid`      |
 
 Each rooted spelling may also start with `::`, such as `::spacetimedb::Timestamp`. A path to a type of your own crate with the same last name, such as `my_crate::String`, is a different type.
 
@@ -947,12 +947,12 @@ pub struct GameConfig {
 
 **Generated methods:**
 
-| Method                                                                          | Description                                 |
-| ------------------------------------------------------------------------------- | ------------------------------------------- |
-| `create_game_config(CreateGameConfig) -> Result<GameConfig, SpacetimeDSLError>` | Inserts the singleton row with `id = 0`     |
-| `get_game_config() -> Result<GameConfig, SpacetimeDSLError>`                    | Gets the singleton row                      |
-| `update_game_config(GameConfig) -> Result<GameConfig, SpacetimeDSLError>`       | Updates the singleton row (forces `id = 0`) |
-| `delete_game_config() -> Result<DeletionResult, SpacetimeDSLError>`             | Deletes the singleton row                   |
+| Method                    | Description         |
+| ---------------------- | ------------- |
+| `create_game_config(CreateGameConfig) -> Result<GameConfig, SpacetimeDSLError>` | Inserts the singleton row with `id = 0`  |
+| `get_game_config() -> Result<GameConfig, SpacetimeDSLError>`        | Gets the singleton row       |
+| `update_game_config(GameConfig) -> Result<GameConfig, SpacetimeDSLError>`    | Updates the singleton row (forces `id = 0`) |
+| `delete_game_config() -> Result<DeletionResult, SpacetimeDSLError>`    | Deletes the singleton row       |
 
 **Singleton constraints:**
 
@@ -997,13 +997,13 @@ Implement `DefaultSingleton` on the table struct. It is part of the prelude.
 >
 > SpacetimeDB's (Anonymous) Views allow almost no access to:
 >
-> - [auth](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_auth.rs),
-> - [connection id](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_connection_id.rs),
-> - [module identity](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_module_identity.rs),
-> - [random](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_random.rs),
-> - [random number generator](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_random_number_generator.rs),
-> - [sender (user identity)](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_sender.rs), and
-> - [timestamp](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_timestamp.rs) (see [SpacetimeDB#4533](https://github.com/clockworklabs/SpacetimeDB/issues/4533)).
+> - [auth](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_auth.rs),
+> - [connection id](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_connection_id.rs),
+> - [module identity](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_module_identity.rs),
+> - [random](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_random.rs),
+> - [random number generator](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_random_number_generator.rs),
+> - [sender (user identity)](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_sender.rs), and
+> - [timestamp](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_timestamp.rs) (see [SpacetimeDB#4533](https://github.com/clockworklabs/SpacetimeDB/issues/4533)).
 >
 > This is also the reason why you are only allowed to define `Option<Timestamp>` columns (even for `#[set_on_create]` columns) on `singleton(with_default)`-tables, not `Timestamp` columns.
 
@@ -1041,11 +1041,11 @@ and call the [`upsert_{table}`](#generated-names-reference) method on `DSL` (the
 
 **Generated methods:**
 
-| Method                                                                             | Description                                                           |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `get_world_settings() -> Result<WorldSettings, SpacetimeDSLError>`                 | Gets the row, or the default while no row exists (doesn't insert it!) |
-| `upsert_world_settings(WorldSettings) -> Result<WorldSettings, SpacetimeDSLError>` | Writes the row, whether or not it exists yet (forces `id = 0`)        |
-| `delete_world_settings() -> Result<DeletionResult, SpacetimeDSLError>`             | Deletes the row, after which `get_*` gives the default again          |
+| Method                    | Description              |
+| ---------------------- | ------------------ |
+| `get_world_settings() -> Result<WorldSettings, SpacetimeDSLError>`     | Gets the row, or the default while no row exists (doesn't insert it!) |
+| `upsert_world_settings(WorldSettings) -> Result<WorldSettings, SpacetimeDSLError>` | Writes the row, whether or not it exists yet (forces `id = 0`)  |
+| `delete_world_settings() -> Result<DeletionResult, SpacetimeDSLError>`    | Deletes the row, after which `get_*` gives the default again    |
 
 **Differences to a plain `#[dsl(singleton)]`:**
 
@@ -1183,12 +1183,12 @@ entity_id: u128,
 
 Default name: `{Table}{Column}`
 
-| Table          | Column      | Wrapper Name          |
-| -------------- | ----------- | --------------------- |
-| `entity`       | `id`        | `EntityId`            |
-| `entity`       | `obj_id`    | `EntityObjId`         |
+| Table    | Column   | Wrapper Name    |
+| ----- | ----- | ------ |
+| `entity`    | `id`     | `EntityId`   |
+| `entity`    | `obj_id`    | `EntityObjId`   |
 | `user_profile` | `public_id` | `UserProfilePublicId` |
-| `position`     | `id`        | `PositionId`          |
+| `position`  | `id`     | `PositionId`    |
 
 ### Wrapper Trait
 
@@ -1285,18 +1285,18 @@ You can see that the `consume_entity_timer`, `food` and `circle` tables each hav
 
 #### What Fields are Excluded (Auto-Defaulted)
 
-| Column Pattern                              | Default Value                                |
-| ------------------------------------------- | -------------------------------------------- |
-| `#[auto_inc]` columns                       | `0` (SpacetimeDB generates the actual value) |
-| `created_at: Timestamp`                     | `ctx.timestamp`                              |
-| `inserted_at: Timestamp`                    | `ctx.timestamp`                              |
-| `modified_at: Option<Timestamp>`            | `None` on create                             |
-| `updated_at: Option<Timestamp>`             | `None` on create                             |
-| `modified_at: Timestamp`                    | `ctx.timestamp` on create                    |
-| `updated_at: Timestamp`                     | `ctx.timestamp` on create                    |
-| `#[auto_gen(v4)]` columns                   | A new random UUID v4                         |
-| `#[auto_gen(v7)]` columns                   | A new sortable UUID v7                       |
-| `#[creation_default(<expression>)]` columns | The expression                               |
+| Column Pattern         | Default Value        |
+| ------------- | ----------- |
+| `#[auto_inc]` columns        | `0` (SpacetimeDB generates the actual value) |
+| `created_at: Timestamp`      | `ctx.timestamp`      |
+| `inserted_at: Timestamp`        | `ctx.timestamp`      |
+| `modified_at: Option<Timestamp>`      | `None` on create        |
+| `updated_at: Option<Timestamp>`    | `None` on create        |
+| `modified_at: Timestamp`        | `ctx.timestamp` on create     |
+| `updated_at: Timestamp`      | `ctx.timestamp` on create     |
+| `#[auto_gen(v4)]` columns       | A new random UUID v4       |
+| `#[auto_gen(v7)]` columns       | A new sortable UUID v7     |
+| `#[creation_default(<expression>)]` columns | The expression       |
 
 Both `created_at`/`inserted_at` and `modified_at`/`updated_at` are recognized aliases. For other
 column names, use the bare `#[set_on_create]` or `#[set_on_update]` helper attribute:
@@ -1630,11 +1630,11 @@ soft-deletable has none. The parser rejects either one without the other.
 
 A column claims the role in one of three ways:
 
-| How it claims the role                    | Required type                    |
-| ----------------------------------------- | -------------------------------- |
-| Named `deleted` or `removed`              | `bool`                           |
-| Named `deleted_at` or `removed_at`        | `Option<spacetimedb::Timestamp>` |
-| Carries `#[set_on_soft_delete]`, any name | either of the two above          |
+| How it claims the role     | Required type     |
+| ----------- | -------- |
+| Named `deleted` or `removed`     | `bool`      |
+| Named `deleted_at` or `removed_at`  | `Option<spacetimedb::Timestamp>` |
+| Carries `#[set_on_soft_delete]`, any name | either of the two above |
 
 The `bool` shape is set to `true`. The `Option<Timestamp>` shape is set to the current
 timestamp, which records **when** the row was retired as well as that it was.
@@ -1737,12 +1737,12 @@ All fields become private automatically when the last `#[spacetimedsl::dsl]` of 
 
 Generated for ALL columns. Return types depend on the column type:
 
-| Column Type              | Getter Return Type          | Example                                            |
-| ------------------------ | --------------------------- | -------------------------------------------------- |
-| Wrapper type             | The wrapper type (by clone) | `fn get_id(&self) -> EntityId`                     |
-| Primitive type           | `&T` (by reference)         | `fn get_name(&self) -> &String`                    |
-| `Option<WrapperType>`    | `Option<WrapperType>`       | `fn get_wrapped_option(&self) -> Option<EntityId>` |
-| `Option<T>` (no wrapper) | `&Option<T>`                | `fn get_modified_at(&self) -> &Option<Timestamp>`  |
+| Column Type  | Getter Return Type    | Example           |
+| ------ | --------- | -------------- |
+| Wrapper type    | The wrapper type (by clone) | `fn get_id(&self) -> EntityId`      |
+| Primitive type  | `&T` (by reference)   | `fn get_name(&self) -> &String`     |
+| `Option<WrapperType>` | `Option<WrapperType>`    | `fn get_wrapped_option(&self) -> Option<EntityId>` |
+| `Option<T>` (no wrapper) | `&Option<T>`       | `fn get_modified_at(&self) -> &Option<Timestamp>`  |
 
 ### Setters
 
@@ -1831,9 +1831,9 @@ pub struct Player {
 }
 ```
 
-| Rule         | Forbids                               | Column types                           |
-| ------------ | ------------------------------------- | -------------------------------------- |
-| `zero`       | the value `0`, or `Uuid::NIL`         | `u8`–`u128`, `Uuid`                    |
+| Rule   | Forbids       | Column types          |
+| --- | ---------- | ------------ |
+| `zero` | the value `0`, or `Uuid::NIL`   | `u8`–`u128`, `Uuid`       |
 | `decreasing` | a write which makes the value smaller | `u8`–`u128`, `i8`–`i128`, `f32`, `f64` |
 | `increasing` | a write which makes the value larger  | `u8`–`u128`, `i8`–`i128`, `f32`, `f64` |
 
@@ -1896,14 +1896,14 @@ Tables paired across modules have to be visible to each other: a struct that a `
 
 Each rule is checked on its own, and a broken rule reports one error, underlined on the `table = …` of the attribute it belongs to, with what to change:
 
-| Rule                                   | Error                                                                                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| The referenced table is accepted       | *the `entity` table can't be referenced, because it has no accepted `#[spacetimedsl::dsl]`*                                    |
-| The referenced table names this table  | *the `entity` table has no `#[referenced_by]` naming the `position` table*                                                     |
-| A strategy can apply                   | *the `entity` table has no delete method, so `on_delete` can't apply*                                                          |
-| A strategy is set                      | *the `entity` table has a delete method, so this foreign key needs `on_delete`*                                                |
-| The named table is accepted            | *the `position` table can't reference the `entity` table, because the `position` table has no accepted `#[spacetimedsl::dsl]`* |
-| The named table has a foreign key back | *the `position` table has no `#[foreign_key]` referencing the `entity` table*                                                  |
+| Rule           | Error                                |
+| ----------- | --------------------------------- |
+| The referenced table is accepted    | *the `entity` table can't be referenced, because it has no accepted `#[spacetimedsl::dsl]`*         |
+| The referenced table names this table  | *the `entity` table has no `#[referenced_by]` naming the `position` table*              |
+| A strategy can apply       | *the `entity` table has no delete method, so `on_delete` can't apply*                |
+| A strategy is set       | *the `entity` table has a delete method, so this foreign key needs `on_delete`*            |
+| The named table is accepted   | *the `position` table can't reference the `entity` table, because the `position` table has no accepted `#[spacetimedsl::dsl]`* |
+| The named table has a foreign key back | *the `position` table has no `#[foreign_key]` referencing the `entity` table*              |
 
 The first four are checked on each `#[foreign_key]`, the last two on each `#[referenced_by]`. Soft deletion is checked the same way, with *isn't soft-deletable*, *is soft-deletable* and `on_soft_delete`.
 
@@ -2503,55 +2503,55 @@ The generated names follow these patterns, in which `{table}` is the table's acc
 
 ### Method Naming Patterns
 
-| Operation                                   | Method Name Pattern                 | Example                                                       |
-| ------------------------------------------- | ----------------------------------- | ------------------------------------------------------------- |
-| Create                                      | `create_{table}()`                  | `create_entity()`                                             |
-| Send through an [outbox](#outboxes)         | `send_{table}()`                    | `send_shipment_request()`                                     |
-| Get by primary key or unique column         | `get_{table}_by_{column}()`         | `get_entity_by_id()`                                          |
-| Get by unique multi-column index            | `get_{table}_by_{index}()`          | `get_entity_relationship_by_parent_child_entity_id()`         |
-| Get by non-unique index (many)              | `get_{plural}_by_{index}()`         | `get_positions_by_player_id()`                                |
-| Get all                                     | `get_all_{plural}()`                | `get_all_entities()`                                          |
-| Count all                                   | `count_of_all_{plural}()`           | `count_of_all_entities()`                                     |
-| Update by primary key                       | `update_{table}_by_{column}()`      | `update_entity_by_id()`                                       |
-| Delete by primary key or unique column      | `delete_{table}_by_{column}()`      | `delete_entity_by_id()`                                       |
-| Delete by unique multi-column index         | `delete_{table}_by_{index}()`       | `delete_entity_relationship_by_parent_child_entity_id()`      |
-| Delete by non-unique index (many)           | `delete_{plural}_by_{index}()`      | `delete_positions_by_player_id()`                             |
-| Soft-delete by primary key or unique column | `soft_delete_{table}_by_{column}()` | `soft_delete_ticket_by_id()`                                  |
+| Operation           | Method Name Pattern     | Example             |
+| ------------- | ----------- | ---------------- |
+| Create           | `create_{table}()`      | `create_entity()`            |
+| Send through an [outbox](#outboxes)   | `send_{table}()`        | `send_shipment_request()`          |
+| Get by primary key or unique column   | `get_{table}_by_{column}()`   | `get_entity_by_id()`            |
+| Get by unique multi-column index      | `get_{table}_by_{index}()`    | `get_entity_relationship_by_parent_child_entity_id()`   |
+| Get by non-unique index (many)     | `get_{plural}_by_{index}()`   | `get_positions_by_player_id()`        |
+| Get all          | `get_all_{plural}()`       | `get_all_entities()`            |
+| Count all           | `count_of_all_{plural}()`     | `count_of_all_entities()`          |
+| Update by primary key        | `update_{table}_by_{column}()`   | `update_entity_by_id()`         |
+| Delete by primary key or unique column   | `delete_{table}_by_{column}()`   | `delete_entity_by_id()`         |
+| Delete by unique multi-column index   | `delete_{table}_by_{index}()`    | `delete_entity_relationship_by_parent_child_entity_id()`   |
+| Delete by non-unique index (many)     | `delete_{plural}_by_{index}()`   | `delete_positions_by_player_id()`        |
+| Soft-delete by primary key or unique column | `soft_delete_{table}_by_{column}()` | `soft_delete_ticket_by_id()`          |
 | Soft-delete by unique multi-column index    | `soft_delete_{table}_by_{index}()`  | `soft_delete_entity_relationship_by_parent_child_entity_id()` |
-| Soft-delete by non-unique index (many)      | `soft_delete_{plural}_by_{index}()` | `soft_delete_tickets_by_priority()`                           |
-| Get a singleton's row                       | `get_{table}()`                     | `get_game_config()`                                           |
-| Update a singleton's row                    | `update_{table}()`                  | `update_game_config()`                                        |
-| Write a singleton's row, with a default     | `upsert_{table}()`                  | `upsert_world_settings()`                                     |
-| Delete a singleton's row                    | `delete_{table}()`                  | `delete_game_config()`                                        |
+| Soft-delete by non-unique index (many)   | `soft_delete_{plural}_by_{index}()` | `soft_delete_tickets_by_priority()`      |
+| Get a singleton's row        | `get_{table}()`      | `get_game_config()`          |
+| Update a singleton's row        | `update_{table}()`      | `update_game_config()`          |
+| Write a singleton's row, with a default  | `upsert_{table}()`      | `upsert_world_settings()`          |
+| Delete a singleton's row        | `delete_{table}()`      | `delete_game_config()`          |
 
 A unique column, also one paired with an `index(...)` of `#[table]` on it alone, takes the column's name, as [By Unique Column](#by-unique-column) says; every other index takes its accessor, as [By Non-Unique Index](#by-non-unique-index) says.
 
 ### Struct Naming Patterns
 
-| Type                   | Pattern           | Example                                                            |
-| ---------------------- | ----------------- | ------------------------------------------------------------------ |
-| Create argument struct | `Create{Table}`   | `CreateEntity`, `CreatePosition`, `CreateUser`, `CreateGameConfig` |
-| Send argument struct   | `Send{Table}`     | `SendShipmentRequest`, on an [outbox](#outboxes)                   |
-| Wrapper type (default) | `{Table}{Column}` | `EntityObjId`, `PositionId`, `UserProfilePublicId`, `TaskOwnerId`  |
-| Wrapper type (custom)  | User-specified    | `EntityId`, `PlayerId`, `CircleId`, `CleanupJobScheduledId`        |
-| Table type             | `{Table}Table`    | `EntityTable`, `PositionTable`, `UserTable`, `GameConfigTable`     |
+| Type       | Pattern   | Example               |
+| ------- | ------ | ------------------ |
+| Create argument struct | `Create{Table}` | `CreateEntity`, `CreatePosition`, `CreateUser`, `CreateGameConfig` |
+| Send argument struct   | `Send{Table}`   | `SendShipmentRequest`, on an [outbox](#outboxes)       |
+| Wrapper type (default) | `{Table}{Column}`  | `EntityObjId`, `PositionId`, `UserProfilePublicId`, `TaskOwnerId`  |
+| Wrapper type (custom)  | User-specified  | `EntityId`, `PlayerId`, `CircleId`, `CleanupJobScheduledId`  |
+| Table type    | `{Table}Table`  | `EntityTable`, `PositionTable`, `UserTable`, `GameConfigTable`  |
 
 The table type is `#[doc(hidden)]` and as visible as its struct: the tables on the other side of a table's foreign keys reach it through its table type. A struct named like the table type of its own table, such as `struct EntityTable` with `accessor = entity`, is rejected, and any other item of that name in the table's module fails to compile.
 
 ### Hook Trait Naming Patterns
 
-| Hook               | Trait Name Pattern            | Example                         |
-| ------------------ | ----------------------------- | ------------------------------- |
-| Before insert      | `Before{Table}InsertHook`     | `BeforeEntityInsertHook`        |
-| After insert       | `After{Table}InsertHook`      | `AfterEntityInsertHook`         |
-| Before send        | `Before{Table}SendHook`       | `BeforeShipmentRequestSendHook` |
-| After send         | `After{Table}SendHook`        | `AfterShipmentRequestSendHook`  |
-| Before update      | `Before{Table}UpdateHook`     | `BeforeEntityUpdateHook`        |
-| After update       | `After{Table}UpdateHook`      | `AfterEntityUpdateHook`         |
-| Before delete      | `Before{Table}DeleteHook`     | `BeforeEntityDeleteHook`        |
-| After delete       | `After{Table}DeleteHook`      | `AfterEntityDeleteHook`         |
+| Hook      | Trait Name Pattern   | Example       |
+| ------ | -------- | ---------- |
+| Before insert   | `Before{Table}InsertHook`  | `BeforeEntityInsertHook`     |
+| After insert    | `After{Table}InsertHook`   | `AfterEntityInsertHook`   |
+| Before send  | `Before{Table}SendHook` | `BeforeShipmentRequestSendHook` |
+| After send   | `After{Table}SendHook`  | `AfterShipmentRequestSendHook`  |
+| Before update   | `Before{Table}UpdateHook`  | `BeforeEntityUpdateHook`     |
+| After update    | `After{Table}UpdateHook`   | `AfterEntityUpdateHook`   |
+| Before delete   | `Before{Table}DeleteHook`  | `BeforeEntityDeleteHook`     |
+| After delete    | `After{Table}DeleteHook`   | `AfterEntityDeleteHook`   |
 | Before soft delete | `Before{Table}SoftDeleteHook` | `BeforeEntitySoftDeleteHook`    |
-| After soft delete  | `After{Table}SoftDeleteHook`  | `AfterEntitySoftDeleteHook`     |
+| After soft delete  | `After{Table}SoftDeleteHook`  | `AfterEntitySoftDeleteHook`  |
 
 ### Cross-Module Usage
 
@@ -2653,31 +2653,31 @@ impl Config {
 
 ### **SpacetimeDB** API Mistakes
 
-| Mistake                                              | Fix                                                                                |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `ctx.db.player().find(id)`                           | Use DSL methods like `dsl.get_player_by_id(PlayerId::new(id))?`                    |
-| `&mut ReducerContext`                                | `&ReducerContext` — always an immutable reference                                  |
-| `ScheduleAt::At(time)`                               | `ScheduleAt::Time(time)` — wrong variant name                                      |
+| Mistake          | Fix                   |
+| ------------- | --------------------- |
+| `ctx.db.player().find(id)`      | Use DSL methods like `dsl.get_player_by_id(PlayerId::new(id))?`    |
+| `&mut ReducerContext`        | `&ReducerContext` — always an immutable reference       |
+| `ScheduleAt::At(time)`       | `ScheduleAt::Time(time)` — wrong variant name        |
 | `#[spacetimedb::table(accessor = t, schedule(...))]` | `#[spacetimedb::table(accessor = t, scheduled(...))]` — `scheduled` not `schedule` |
-| Network/filesystem in reducer                        | Use procedures instead — sandbox violation                                         |
-| Panic for expected errors                            | Return `Result<(), SpacetimeDSLError>` — WASM instance destroyed otherwise         |
+| Network/filesystem in reducer      | Use procedures instead — sandbox violation           |
+| Panic for expected errors       | Return `Result<(), SpacetimeDSLError>` — WASM instance destroyed otherwise   |
 
 ### DSL-Specific Mistakes
 
-| Mistake                                                | Fix                                                                                         |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Bypassing DSL: `ctx.db.table().insert(...)`            | Use `dsl.create_table(...)` — raw access breaks FK/unique checks                            |
-| `dsl.ctx().db.table().insert(...)`                     | Still bypasses DSL — use DSL methods exclusively                                            |
-| Wrong hook name: `before_entity_create`                | Correct: `before_entity_insert`                                                             |
-| Missing `#[referenced_by]` for a `#[foreign_key]`      | Every foreign key needs a matching `referenced_by` on the referenced PK                     |
-| Missing `#[foreign_key]` for a `#[referenced_by]`      | Every referenced table needs a matching `foreign_key` on the referencing table              |
-| A foreign key without `on_delete` to a deletable table | Set `on_delete`; each foreign key reacts to every removal its referenced table performs     |
+| Mistake            | Fix                       |
+| --------------- | ------------------------- |
+| Bypassing DSL: `ctx.db.table().insert(...)`   | Use `dsl.create_table(...)` — raw access breaks FK/unique checks        |
+| `dsl.ctx().db.table().insert(...)`      | Still bypasses DSL — use DSL methods exclusively            |
+| Wrong hook name: `before_entity_create`    | Correct: `before_entity_insert`                |
+| Missing `#[referenced_by]` for a `#[foreign_key]`   | Every foreign key needs a matching `referenced_by` on the referenced PK      |
+| Missing `#[foreign_key]` for a `#[referenced_by]`   | Every referenced table needs a matching `foreign_key` on the referencing table     |
+| A foreign key without `on_delete` to a deletable table | Set `on_delete`; each foreign key reacts to every removal its referenced table performs  |
 | A private struct paired with a table in another module | Make the struct `pub(crate)`; tables paired across modules have to be visible to each other |
-| `update = true` without pub fields or timestamp        | Add a `pub` field or `modified_at`/`updated_at` column                                      |
-| Omitting `update` parameter entirely                   | Compilation error — `update` is required (unlike `delete` which defaults to `true`)         |
-| Passing raw numeric where wrapper expected             | Use `EntityId::new(42)` or `entity.get_id()`                                                |
-| Using `read_only_dsl` in a reducer                     | `read_only_dsl` is for views only — use `dsl` for reducers                                  |
-| Missing `column` param in `#[foreign_key]`             | `column` is always required — name the PK column of the referenced table                    |
+| `update = true` without pub fields or timestamp  | Add a `pub` field or `modified_at`/`updated_at` column           |
+| Omitting `update` parameter entirely       | Compilation error — `update` is required (unlike `delete` which defaults to `true`)    |
+| Passing raw numeric where wrapper expected    | Use `EntityId::new(42)` or `entity.get_id()`               |
+| Using `read_only_dsl` in a reducer      | `read_only_dsl` is for views only — use `dsl` for reducers           |
+| Missing `column` param in `#[foreign_key]`    | `column` is always required — name the PK column of the referenced table      |
 
 ---
 

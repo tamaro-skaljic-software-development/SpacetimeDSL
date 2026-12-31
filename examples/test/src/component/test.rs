@@ -22,11 +22,11 @@ pub struct Test {
     #[use_wrapper(crate::entity::EntityId)]
     pub wrapped_option: Option<u128>,
 
-    // TODO: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/32 Add #[unique] if it's allowed by SpacetimeDB
+    // TODO: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/32 Add #[unique] if it's allowed by SpacetimeDB
     // #[unique]
     // pub unique_option: Option<u128>,
 
-    // TODO: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/32 Add unique_wrapped_option if it's allowed by SpacetimeDB
+    // TODO: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/32 Add unique_wrapped_option if it's allowed by SpacetimeDB
     // #[unique]
     // #[use_wrapper(crate::entity::EntityId)]
     // pub unique_wrapped_option: Option<u128>,
@@ -242,7 +242,7 @@ pub fn run_tests(dsl: &DSL<'_, ReducerContext>) -> Result<(), String> {
     world2.set_wrapped_option(player.get_obj_id());
     world2.set_wrapped_option(player.get_obj_id());
 
-    // TODO: Add commented lines if https://github.com/tamaro-skaljic/SpacetimeDSL/issues/21 is added
+    // TODO: Add commented lines if https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/21 is added
     for (argument, found_test_count) in [
         ("&Entity", dsl.get_tests_by_wrapped_index(&player).count()),
         (
@@ -324,7 +324,7 @@ pub fn run_tests(dsl: &DSL<'_, ReducerContext>) -> Result<(), String> {
         ));
     };
 
-    // TODO: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/32 Add test for SetNone strategy if it's implemented
+    // TODO: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/32 Add test for SetNone strategy if it's implemented
 
     // This would produce a compilation error if the column order in unique multi column indices differ from the order in the table
     dsl.get_module1_by_database_and_parent_id_and_name(&0, &0, "")

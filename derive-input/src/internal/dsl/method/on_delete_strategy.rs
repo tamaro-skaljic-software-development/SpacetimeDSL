@@ -382,7 +382,7 @@ pub fn on_delete_strategy_implementation(
 
                             #delete_strategy
 
-                            //TODO https://github.com/tamaro-skaljic/SpacetimeDSL/issues/32 #set_none_strategy
+                            //TODO https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/32 #set_none_strategy
 
                             #set_zero_strategy
 
@@ -895,7 +895,7 @@ fn store_the_row(
 ) -> TokenStream {
     match after_hook.is_empty() {
         true => quote! {
-            // FIXME: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/60 try_update instead of update
+            // FIXME: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/60 try_update instead of update
             #spacetimedb_call_prefix.#primary_key_column_name().update(row);
         },
         false => quote! {

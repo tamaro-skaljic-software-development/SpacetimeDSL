@@ -508,7 +508,7 @@ pub fn for_singleton_upsert(context: &MethodGenerationContext) -> SpacetimeDSLMe
                 #keep_created_at
                 #set_updated_at_on_update
 
-                // FIXME: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/60 try_update instead of update and on error return Err(crate::spacetimedsl::error::SpacetimeDSLError);
+                // FIXME: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/60 try_update instead of update and on error return Err(crate::spacetimedsl::error::SpacetimeDSLError);
                 let #table_accessor = self
                     .db()
                     .#table_accessor()

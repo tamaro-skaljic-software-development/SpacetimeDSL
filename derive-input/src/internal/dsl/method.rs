@@ -360,7 +360,7 @@ fn foreign_key_columns_by_referenced_table(
 /// Rejects `column` when its type, or the path of its referenced table, differs from
 /// `first_column`'s, which references the same table.
 fn reject_foreign_key_disagreeing_with(first_column: &Column, column: &Column) -> syn::Result<()> {
-    // TODO: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/32 If Option is supported, the type of the primary key values needs to be without option and it's allowed to have both, option and non-option columns.
+    // TODO: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/32 If Option is supported, the type of the primary key values needs to be without option and it's allowed to have both, option and non-option columns.
     if canonical_type(&column.rust_field.type_name_or_path)
         != canonical_type(&first_column.rust_field.type_name_or_path)
     {

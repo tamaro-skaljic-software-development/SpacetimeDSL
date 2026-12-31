@@ -259,9 +259,9 @@ to your structs with `#[spacetimedb::table]`!
 
 ## ⚠️ Current Limitations
 
-- [Using IndexScanRangeBounds / FilterableValue](https://github.com/tamaro-skaljic/SpacetimeDSL/issues/21) 🔄
+- [Using IndexScanRangeBounds / FilterableValue](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/21) 🔄
 
-- If you encounter that you can't access a method on the `(Anonymous)ViewContext` type because it's private, please follow these instructions: <https://github.com/tamaro-skaljic/SpacetimeDSL/issues/90#issuecomment-3573925117> until [**SpacetimeDB**#3754](https://github.com/clockworklabs/SpacetimeDB/issues/3754) is resolved and released.
+- If you encounter that you can't access a method on the `(Anonymous)ViewContext` type because it's private, please follow these instructions: <https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/90#issuecomment-3573925117> until [**SpacetimeDB**#3754](https://github.com/clockworklabs/SpacetimeDB/issues/3754) is resolved and released.
 
 ---
 

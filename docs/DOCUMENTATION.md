@@ -997,13 +997,13 @@ Implement `DefaultSingleton` on the table struct. It is part of the prelude.
 >
 > SpacetimeDB's (Anonymous) Views allow almost no access to:
 >
-> - [auth](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_auth.rs),
-> - [connection id](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_connection_id.rs),
-> - [module identity](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_module_identity.rs),
-> - [random](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_random.rs),
-> - [random number generator](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_random_number_generator.rs),
-> - [sender (user identity)](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_sender.rs), and
-> - [timestamp](https://github.com/tamaro-skaljic/SpacetimeDSL/blob/main/src/get_timestamp.rs) (see [SpacetimeDB#4533](https://github.com/clockworklabs/SpacetimeDB/issues/4533)).
+> - [auth](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_auth.rs),
+> - [connection id](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_connection_id.rs),
+> - [module identity](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_module_identity.rs),
+> - [random](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_random.rs),
+> - [random number generator](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_random_number_generator.rs),
+> - [sender (user identity)](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_sender.rs), and
+> - [timestamp](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/blob/main/src/get_timestamp.rs) (see [SpacetimeDB#4533](https://github.com/clockworklabs/SpacetimeDB/issues/4533)).
 >
 > This is also the reason why you are only allowed to define `Option<Timestamp>` columns (even for `#[set_on_create]` columns) on `singleton(with_default)`-tables, not `Timestamp` columns.
 

@@ -281,7 +281,7 @@ fn build_references_impl(
     let Some(referenced_table_type) = strategies.referenced_table_type.segments.last() else {
         return Err(syn::Error::new_spanned(
             &strategies.referenced_table_type,
-            "SpacetimeDSL generated a table type without a name! This is a bug of SpacetimeDSL: please report it at https://github.com/tamaro-skaljic/SpacetimeDSL/issues.",
+            "SpacetimeDSL generated a table type without a name! This is a bug of SpacetimeDSL: please report it at https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues.",
         ));
     };
     let referenced_table_type_name = &referenced_table_type.ident;
@@ -361,7 +361,7 @@ pub fn malformed_code_generation_result(result: String) -> String {
 
 Congratulations, you have found a bug in SpacetimeDSL!
 
-We would be very pleased if you can create an issue in our GitHub repository: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/new
+We would be very pleased if you can create an issue in our GitHub repository: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/new
 
 Please include your table definition as well as the following, malformed, code generation result - thank you very much!
 

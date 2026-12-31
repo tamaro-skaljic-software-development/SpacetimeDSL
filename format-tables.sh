@@ -19,6 +19,10 @@
 # below rather than a Unicode database lookup, so a character this table does
 # not list counts as one column wide.
 #
+# The awk program holds no hexadecimal literal, because POSIX awk has none: mawk reads
+# `0xC0` as `0`. The bounds of the Unicode ranges are strings of hexadecimal digits, and
+# every other number is decimal.
+#
 # The line ending of the first line is the line ending of the whole result. It is
 # detected here rather than inside awk, because some awk builds open their input
 # in text mode and strip the carriage return before the program sees it.
@@ -52,10 +56,17 @@ if [[ "$first_line" == *$'\r' ]]; then
 fi
 
 cat > "$program" <<'AWK'
+function number_from_hexadecimal(digits,   position, number) {
+    number = 0
+    for (position = 1; position <= length(digits); position++)
+        number = number * 16 + index("0123456789ABCDEF", substr(digits, position, 1)) - 1
+    return number
+}
+
 function add_wide_range(low, high) {
     wide_range_count++
-    wide_range_low[wide_range_count] = low
-    wide_range_high[wide_range_count] = high
+    wide_range_low[wide_range_count] = number_from_hexadecimal(low)
+    wide_range_high[wide_range_count] = number_from_hexadecimal(high)
 }
 
 function is_wide(codepoint,   range) {
@@ -74,18 +85,18 @@ function display_width(text,   position, length_in_bytes, first_byte, continuati
     while (position <= length_in_bytes) {
         first_byte = byte_value[substr(text, position, 1)]
 
-        if (first_byte < 0xC0) {
+        if (first_byte < 192) {
             sequence_length = 1
             codepoint = first_byte
-        } else if (first_byte < 0xE0) {
+        } else if (first_byte < 224) {
             sequence_length = 2
-            codepoint = first_byte % 0x20
-        } else if (first_byte < 0xF0) {
+            codepoint = first_byte % 32
+        } else if (first_byte < 240) {
             sequence_length = 3
-            codepoint = first_byte % 0x10
+            codepoint = first_byte % 16
         } else {
             sequence_length = 4
-            codepoint = first_byte % 0x08
+            codepoint = first_byte % 8
         }
 
         if (position + sequence_length - 1 > length_in_bytes) {
@@ -94,7 +105,7 @@ function display_width(text,   position, length_in_bytes, first_byte, continuati
         }
 
         for (continuation = 1; continuation < sequence_length; continuation++)
-            codepoint = codepoint * 0x40 + byte_value[substr(text, position + continuation, 1)] % 0x40
+            codepoint = codepoint * 64 + byte_value[substr(text, position + continuation, 1)] % 64
 
         width += is_wide(codepoint) ? 2 : 1
         position += sequence_length
@@ -186,23 +197,23 @@ BEGIN {
     for (code = 0; code < 256; code++) byte_value[sprintf("%c", code)] = code
 
     wide_range_count = 0
-    add_wide_range(0x1100, 0x115F)
-    add_wide_range(0x2E80, 0x303E)
-    add_wide_range(0x3041, 0x33FF)
-    add_wide_range(0x3400, 0x4DBF)
-    add_wide_range(0x4E00, 0x9FFF)
-    add_wide_range(0xA000, 0xA4CF)
-    add_wide_range(0xA960, 0xA97F)
-    add_wide_range(0xAC00, 0xD7A3)
-    add_wide_range(0xF900, 0xFAFF)
-    add_wide_range(0xFE10, 0xFE19)
-    add_wide_range(0xFE30, 0xFE6F)
-    add_wide_range(0xFF00, 0xFF60)
-    add_wide_range(0xFFE0, 0xFFE6)
-    add_wide_range(0x1F300, 0x1F64F)
-    add_wide_range(0x1F900, 0x1F9FF)
-    add_wide_range(0x20000, 0x2FFFD)
-    add_wide_range(0x30000, 0x3FFFD)
+    add_wide_range("1100", "115F")
+    add_wide_range("2E80", "303E")
+    add_wide_range("3041", "33FF")
+    add_wide_range("3400", "4DBF")
+    add_wide_range("4E00", "9FFF")
+    add_wide_range("A000", "A4CF")
+    add_wide_range("A960", "A97F")
+    add_wide_range("AC00", "D7A3")
+    add_wide_range("F900", "FAFF")
+    add_wide_range("FE10", "FE19")
+    add_wide_range("FE30", "FE6F")
+    add_wide_range("FF00", "FF60")
+    add_wide_range("FFE0", "FFE6")
+    add_wide_range("1F300", "1F64F")
+    add_wide_range("1F900", "1F9FF")
+    add_wide_range("20000", "2FFFD")
+    add_wide_range("30000", "3FFFD")
 
     row_count = 0
     ORS = output_record_separator

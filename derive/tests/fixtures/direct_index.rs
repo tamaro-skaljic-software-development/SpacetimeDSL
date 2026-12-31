@@ -1,6 +1,6 @@
 //! Covers `#[index(direct)]` combined with `#[unique]` on the same column - the
 //! combination that produced uncompilable code in
-//! [#20](https://github.com/tamaro-skaljic/SpacetimeDSL/issues/20).
+//! [#20](https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/20).
 
 #[spacetimedsl::dsl(plural_accessor = slots, method(update = true))]
 #[spacetimedb::table(accessor = slot, public)]

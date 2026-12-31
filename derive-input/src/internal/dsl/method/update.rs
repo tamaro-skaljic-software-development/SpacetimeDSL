@@ -234,7 +234,7 @@ pub fn for_update(shape: &IndexShape, context: &MethodGenerationContext) -> Spac
             #rebind_row_as_mutable
             #on_update_set_current_timestamp
 
-            // FIXME: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/60 try_update instead of update and on error return Err(crate::spacetimedsl::error::SpacetimeDSLError);
+            // FIXME: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/60 try_update instead of update and on error return Err(crate::spacetimedsl::error::SpacetimeDSLError);
             let #table_accessor = self
                 .db()
                 .#table_accessor()

@@ -145,7 +145,7 @@ pub fn dispatcher_signature(
 /// untouched. A hard deletion can reach every strategy a `#[foreign_key]` accepts in
 /// `on_delete`, a soft one only the two `on_soft_delete` accepts besides `Error`.
 ///
-/// TODO: https://github.com/tamaro-skaljic/SpacetimeDSL/issues/32 `SetNone` joins the hard
+/// TODO: https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues/32 `SetNone` joins the hard
 /// list once `Option` is allowed on an indexed column.
 fn strategies_after_the_write(removal: Removal) -> &'static [OnDeleteStrategy] {
     match removal {

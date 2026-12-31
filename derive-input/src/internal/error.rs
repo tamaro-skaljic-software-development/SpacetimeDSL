@@ -98,7 +98,7 @@ pub fn generator_bug(struct_name: &Ident, broken_rule: &str) -> Error {
     Error::new_spanned(
         struct_name,
         format!(
-            "SpacetimeDSL broke its own rule that {broken_rule}! This is a bug of SpacetimeDSL: please report it at https://github.com/tamaro-skaljic/SpacetimeDSL/issues."
+            "SpacetimeDSL broke its own rule that {broken_rule}! This is a bug of SpacetimeDSL: please report it at https://github.com/tamaro-skaljic-software-development/SpacetimeDSL/issues."
         ),
     )
 }

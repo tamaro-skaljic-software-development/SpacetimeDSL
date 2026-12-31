@@ -12,8 +12,6 @@ Code must be self-documenting through clear naming:
 
 ### Test Driven Development
 
-Red and green are **observations, not intentions**. A step is red once its failure has been read, and green once a gate has printed its success marker. Assuming either state is how a change lands broken.
-
 #### Never invoke `cargo` directly
 
 `x.ps1` is the only supported entry point: it runs each check with the packages, toolchains and flags that CI runs, such as the formatter's import settings on nightly. A workspace member builds and links on its own natively too, since **SpacetimeDB**'s system bindings ship native stubs, but a raw `cargo` command skips what `x.ps1` sets.
